@@ -1,0 +1,16 @@
+saved_configs*
+/saved_configs*
+saved_configs**/**/*
+saved_configs**/*
+.*
+.*/**/*
+.*/*
+__pycache**
+__pycache*/*
+__pycache*/**/*
+*/__pycache*
+*/__pycache*/*
+*/__pycache*/**/*
+*/**/__pycache*
+*/**/__pycache*/*
+*/**/__pycache*/**/*
