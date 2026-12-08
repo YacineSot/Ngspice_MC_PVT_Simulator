@@ -307,7 +307,7 @@ def detect_default_vdd(netlist_text: str) -> str:
     return "nominal"
 
 
-def parse_pvt_config(netlist_text: str, netlist_name: str) -> tuple[list[dict], list[str], bool]:
+def parse_pvt_config(netlist_text: str, netlist_name: str, show_only=False) -> tuple[list[dict], list[str], bool]:
     """
     Parse optional PVT directives from netlist comments:
       **pvt_process = tt, ff, ss, sf, fs
@@ -404,7 +404,10 @@ def parse_pvt_config(netlist_text: str, netlist_name: str) -> tuple[list[dict], 
             "vdd_disp": vdd_disp,
             "extra_params": extra_dict,
         })
-        
+    
+    if show_only:
+        return combos, extra_names, pvt_enabled
+    
     ### Display PVT UI Configuration Editor to allow user to select which PVT combinations to run
     results_plot_list, _ = parse_plot_config(netlist_text, True)
     init_cfg = {
@@ -1987,7 +1990,6 @@ def parse_args():
 def main():
     global simulations_dir
     args = parse_args()
-
     start_time = time.time()
 
     # Resolve netlist name and paths
@@ -2025,7 +2027,7 @@ def main():
         extra_param_names = []
         netlist_corner_order = []
         if netlist:
-            pvt_combos, extra_param_names, _, _, _ = parse_pvt_config(netlist, netlist_name)
+            pvt_combos, extra_param_names, _= parse_pvt_config(netlist, netlist_name, True)
             netlist_corner_order = [cfg["label"] for cfg in pvt_combos]
             results_plot_list, filter_rules = parse_plot_config(netlist)
 
