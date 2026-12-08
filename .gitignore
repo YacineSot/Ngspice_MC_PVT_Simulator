@@ -14,3 +14,5 @@ __pycache*/**/*
 */**/__pycache*
 */**/__pycache*/*
 */**/__pycache*/**/*
+!.gitignore
+!.gitmodules
