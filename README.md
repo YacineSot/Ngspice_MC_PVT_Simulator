@@ -189,6 +189,7 @@ PYTHONPATH=scripts python3 -m pvt.ngspice_parallel_mc path/to/testbench -s --sta
 ## Xschem Launcher Integration
 
 You can trigger simulations and inspect previous runs directly from your Xschem schematic using `devices/launcher.sym` components (`spice_ignore=true`).
+Update the `set module_root scripts` , replace scripts with the path to the parent folder of the `pvt` directory 
 
 ### 1. Run Parallel PVT & Monte Carlo Simulation (`SimulatePARALLEL`)
 
@@ -201,8 +202,8 @@ spice_ignore=true
 tclcommand="
 xschem netlist
 set netlist_file $netlist_dir/[file rootname [file tail [xschem get current_name]]]
-set ::env(PYTHONPATH) scripts
-set cmd \"python3 -m pvt.ngspice_parallel_mc \\\"$netlist_file\\\"\"
+set module_root scripts
+set cmd \"PYTHONPATH=\\\"$module_root\\\" python3 -m pvt.ngspice_parallel_mc \\\"$netlist_file\\\"\"
 exec $terminal -x bash -c \"$cmd; echo 'Press Enter to close...'; read\" &
 "
 
@@ -218,8 +219,8 @@ descr=ViewResultsBar
 spice_ignore=true
 tclcommand="
 set netlist_file $netlist_dir/[file rootname [file tail [xschem get current_name]]]
-set ::env(PYTHONPATH) scripts
-exec python3 -m pvt.ngspice_parallel_mc \"$netlist_file\" -s --status-plot bar &
+set module_root scripts
+exec PYTHONPATH=\"$module_root\" python3 -m pvt.ngspice_parallel_mc \"$netlist_file\" -s --status-plot bar &
 "
 
 ```
@@ -234,8 +235,8 @@ descr=ViewResultsPie
 spice_ignore=true
 tclcommand="
 set netlist_file $netlist_dir/[file rootname [file tail [xschem get current_name]]]
-set ::env(PYTHONPATH) scripts
-exec python3 -m pvt.ngspice_parallel_mc \"$netlist_file\" -s --status-plot pie &
+set module_root scripts
+exec PYTHONPATH=\"$module_root\" python3 -m pvt.ngspice_parallel_mc \"$netlist_file\" -s --status-plot pie &
 "
 
 ```
